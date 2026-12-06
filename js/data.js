@@ -1,19 +1,17 @@
-import { getRandomInteger, getRandomElement } from './util.js';
+const getRandomInteger = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+const getRandomElement = (array) => array[getRandomInteger(0, array.length - 1)];
+
 
 const PHOTOS_COUNT = 25;
 const LIKES_MIN = 15;
 const LIKES_MAX = 200;
 const COMMENTS_MIN = 0;
 const COMMENTS_MAX = 30;
-
 const AVATAR_MIN = 1;
 const AVATAR_MAX = 6;
 
-const NAMES = [
-  'Артём', 'Владимир', 'Дарья', 'Елена', 'Игорь',
-  'Ксения', 'Максим', 'Ольга', 'Пётр', 'Софья'
-];
-
+const NAMES = ['Артём', 'Владимир', 'Дарья', 'Елена', 'Игорь', 'Ксения', 'Максим', 'Ольга', 'Пётр', 'Софья'];
 const MESSAGES = [
   'Всё отлично!',
   'В целом всё неплохо. Но не всё.',
@@ -56,7 +54,6 @@ const createPhoto = (index, commentStartId) => ({
   comments: createComments(commentStartId),
 });
 
-// Экспортируем главную функцию генерации
 export const generatePhotos = () => {
   const result = [];
   let nextCommentId = 1;

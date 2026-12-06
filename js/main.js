@@ -1,8 +1,8 @@
 import { generatePhotos } from './data.js';
+import { renderThumbnails } from './render-thumbnails.js';
 
-// Запускаем генерацию данных
+// Вызываем функцию, которую импортировали
 const photos = generatePhotos();
 
-if (photos.length > 0) {
-  // В будущем здесь будет отрисовка фотографий на странице
-}
+// Вызываем функцию отрисовки
+renderThumbnails(photos);
