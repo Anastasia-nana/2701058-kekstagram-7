@@ -6,7 +6,7 @@ const socialComments = bigPicture.querySelector('.social__comments');
 const socialCaption = bigPicture.querySelector('.social__caption');
 const closeButton = bigPicture.querySelector('.big-picture__cancel');
 
-// Скрываем счетчик комментариев и кнопку загрузки 
+// Скрываем счетчик комментариев и кнопку загрузки
 const commentCountBlock = bigPicture.querySelector('.social__comment-count');
 const commentsLoader = bigPicture.querySelector('.comments-loader');
 
