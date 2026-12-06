@@ -2,6 +2,7 @@ const getRandomInteger = (min, max) => Math.floor(Math.random() * (max - min + 1
 
 const getRandomElement = (array) => array[getRandomInteger(0, array.length - 1)];
 
+// 2. Дальше идет остальной ваш код без изменений:
 
 const PHOTOS_COUNT = 25;
 const LIKES_MIN = 15;
