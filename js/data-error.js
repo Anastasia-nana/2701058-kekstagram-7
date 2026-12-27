@@ -10,17 +10,17 @@ export const showDataErrorMessage = () => {
     </div>
   `;
 
+  function remove() {
+    errorSection.remove();
+    document.removeEventListener('keydown', onKeyDown);
+  }
+
   function onKeyDown(evt) {
     if (evt.key === 'Escape') {
       evt.preventDefault();
       remove();
     }
   }
-
-  const remove = () => {
-    errorSection.remove();
-    document.removeEventListener('keydown', onKeyDown);
-  };
 
   errorSection.querySelector('.data-error__button').addEventListener('click', remove);
   document.addEventListener('keydown', onKeyDown);
