@@ -2,6 +2,7 @@ export const showMessage = (templateId) => {
   const template = document.querySelector(`#${templateId}`);
   const fragment = template.content.cloneNode(true);
   const section = fragment.querySelector('section');
+  const inner = section.querySelector('div');
 
   const remove = () => {
     section.remove();
@@ -17,7 +18,8 @@ export const showMessage = (templateId) => {
   };
 
   const onBodyClick = (evt) => {
-    if (!section.contains(evt.target)) {
+    // Закрываем, только если клик вне .success__inner / .error__inner
+    if (!inner.contains(evt.target)) {
       remove();
     }
   };
