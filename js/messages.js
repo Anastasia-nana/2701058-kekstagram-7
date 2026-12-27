@@ -4,25 +4,24 @@ export const showMessage = (templateId) => {
   const section = fragment.querySelector('section');
   const inner = section.querySelector('div');
 
-  const remove = () => {
-    section.remove();
-    document.removeEventListener('keydown', onKeyDown);
-    document.body.removeEventListener('click', onBodyClick);
-  };
-
-  const onKeyDown = (evt) => {
+  function onKeyDown(evt) {
     if (evt.key === 'Escape') {
       evt.preventDefault();
       remove();
     }
-  };
+  }
 
-  const onBodyClick = (evt) => {
-    // Закрываем, только если клик вне .success__inner / .error__inner
+  function onBodyClick(evt) {
     if (!inner.contains(evt.target)) {
       remove();
     }
-  };
+  }
+
+  function remove() {
+    section.remove();
+    document.removeEventListener('keydown', onKeyDown);
+    document.body.removeEventListener('click', onBodyClick);
+  }
 
   section.querySelector('button').addEventListener('click', remove);
   document.body.append(section);
